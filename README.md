@@ -94,3 +94,7 @@ Each step directory contains a `prompt.md` with the prompt, explanation, and key
 ## License
 
 This work is licensed under [CC BY 4.0](LICENSE).
+
+---
+
+Built by [Maravilla Labs](https://maravillalabs.com/) · [GitHub](https://github.com/maravilla-labs)

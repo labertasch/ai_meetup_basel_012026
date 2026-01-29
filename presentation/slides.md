@@ -521,3 +521,11 @@ GitHub: https://github.com/maravilla-labs/
 **Maravilla Labs**
 
 www.maravillalabs.com
+
+<!-- end_slide -->
+
+<!-- jump_to_middle -->
+
+![](assets/qr-repo.png)
+
+**github.com/labertasch/ai_meetup_basel_012026**
