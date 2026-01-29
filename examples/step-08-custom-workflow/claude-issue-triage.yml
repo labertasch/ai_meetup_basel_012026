@@ -1,0 +1,71 @@
+name: Claude Bug Validation
+
+on:
+  issues:
+    types: [opened, labeled]
+
+jobs:
+  validate-bug:
+    if: |
+      github.event_name == 'issues' &&
+      contains(github.event.issue.labels.*.name, 'bug')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Start dev server
+        run: npm run dev &
+
+      - name: Wait for dev server
+        run: npx wait-on http://localhost:5173 --timeout 30000
+
+      - name: Create Playwright MCP config
+        run: |
+          cat > /tmp/playwright-mcp.json << 'MCPEOF'
+          {
+            "mcpServers": {
+              "playwright": {
+                "command": "npx",
+                "args": [
+                  "@playwright/mcp@latest",
+                  "--headless",
+                  "--browser", "chromium"
+                ]
+              }
+            }
+          }
+          MCPEOF
+
+      - name: Run Claude bug validation
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            A bug has been reported. Investigate it visually.
+
+            Title: ${{ github.event.issue.title }}
+            Body: ${{ github.event.issue.body }}
+
+            The dev server is already running at http://localhost:5173.
+            Playwright MCP is available — use it to:
+            1. Open the relevant page in the browser
+            2. Take a screenshot of the reported area
+            3. Analyze what you see visually
+            4. Comment on the issue with your findings
+
+            If confirmed, explain the root cause and suggest a fix.
+            If not reproduced, explain what you see instead.
+          claude_args: --mcp-config /tmp/playwright-mcp.json

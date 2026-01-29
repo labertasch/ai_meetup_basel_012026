@@ -1,0 +1,119 @@
+extends: dark
+
+palette:
+  colors:
+    slate100: "f1f5f9"
+    slate400: "94a3b8"
+    slate700: "334155"
+    slate800: "1e293b"
+    slate900: "0f172a"
+    blue400: "60a5fa"
+    blue500: "3b82f6"
+    rose400: "fb7185"
+    white: "ffffff"
+
+default:
+  margin:
+    percent: 8
+  colors:
+    foreground: palette:slate100
+    background: palette:slate900
+
+slide_title:
+  alignment: center
+  adding_top: 0 
+  padding_bottom: 1
+  separator: false
+  bold: true
+  font_size: 2
+  colors:
+    foreground: palette:blue400
+
+headings:
+  h1:
+    prefix: ""
+    colors:
+      foreground: palette:blue400
+  h2:
+    prefix: ""
+    colors:
+      foreground: palette:blue400
+  h3:
+    prefix: ""
+    colors:
+      foreground: palette:rose400
+  h4:
+    prefix: ""
+    colors:
+      foreground: palette:slate400
+  h5:
+    prefix: ""
+    colors:
+      foreground: palette:slate400
+  h6:
+    prefix: ""
+    colors:
+      foreground: palette:slate400
+
+code:
+  alignment: left
+  theme_name: base16-ocean.dark
+  background: true
+  padding:
+    horizontal: 2
+    vertical: 1
+  colors:
+    background: palette:slate800
+
+inline_code:
+  colors:
+    foreground: palette:rose400
+    background: palette:slate800
+
+block_quote:
+  prefix: "  "
+  colors:
+    foreground: palette:slate400
+    background: palette:slate800
+    prefix: palette:blue400
+
+intro_slide:
+  title:
+    alignment: center
+    font_size: 2
+    colors:
+      foreground: palette:blue400
+  subtitle:
+    alignment: center
+    colors:
+      foreground: palette:slate100
+  author:
+    alignment: center
+    colors:
+      foreground: palette:rose400
+    positioning: below_title
+  event:
+    alignment: center
+    colors:
+      foreground: palette:slate400
+  date:
+    alignment: center
+    colors:
+      foreground: palette:slate400
+  footer: false
+
+footer:
+  style: template
+  left:
+    image: "assets/maravilla-logo.png"
+  center: "Basel AI Stammtisch - January 2026"
+  right: "{current_slide} / {total_slides}"
+  height: 2
+
+modals:
+  selection_colors:
+    foreground: palette:blue400
+
+mermaid:
+  background: transparent
+  theme: dark
